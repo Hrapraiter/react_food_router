@@ -1,0 +1,9 @@
+﻿footer
+{
+    position:revert-layer;
+    background-color:#282c34;
+    text-align:center;
+    color:white;
+    font-size:24px;
+    padding:16px;
+}
