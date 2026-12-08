@@ -9,6 +9,8 @@ import Home     from './pages/Home';
 import About    from './pages/About';
 import Contacts from './pages/Contacts';
 import NotFound from './pages/NotFound';
+import Category from './pages/Category';
+import Recipe   from './pages/Recipe';
 
 
 const ABOUT =
@@ -21,10 +23,12 @@ function App() {
         <>
             <Routes>
                 <Route path="/" element={<Layout />}>
-                    <Route index            element={ <Home />  } />
-                    <Route path="about"     element={<About about={ ABOUT } /> } />
-                    <Route path="contacts"  element={<Contacts />} />
-                    <Route path="*"         element={<NotFound />} />
+                    <Route index                    element={ <Home />  } />
+                    <Route path="about"             element={<About about={ ABOUT } /> } />
+                    <Route path="contacts"          element={<Contacts />} />
+                    <Route path="category/:name"    element={<Category />} />
+                    <Route path="meal/:id"          element={<Recipe   />} />
+                    <Route path="*"                 element={<NotFound />} />
                 </Route>
             </Routes>
         </>
