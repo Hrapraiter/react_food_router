@@ -21,7 +21,42 @@ function Recipe() {
                 ? <Preloader />
                 : <div className="recipe">
                         <img src={recipe.strMealThumb} alt="FoodPhoto" />
-                </div>
+                        <h1>{ recipe.strMeal }</h1>
+                        <h3>Category: {recipe.strCategory}</h3>
+                        <h3>Country:     {recipe.strCountry ? recipe.strCountry : "N/A"}</h3>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Incredient</th>
+                                    <th>Measure</th>
+                                </tr>
+                            </thead>
+                                
+                            <tbody>
+                                {
+                                    Object.keys(recipe).map
+                                    (
+                                        key =>
+                                        {
+                                            if (key.includes('Ingredient') && recipe[key])
+                                            {
+                                                return (
+                                                    <tr>
+                                                        <td>{recipe[key]}</td>
+                                                        <td>{recipe[`strMeasure${key.slice(13)}`]}</td>
+                                                    </tr>
+                                                );
+                                            }
+                                            return null;
+                                        }
+                                    )
+                                }
+                            </tbody>
+                        </table>
+
+                        <p>{recipe.strInstructions}</p>
+                  </div>
             }         
         </div>
     );

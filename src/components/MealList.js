@@ -7,7 +7,7 @@ function MealList(props)
     return (
         <div className="category-list">
             {
-                props.meals.meals.map
+                props.meals.map
                 (
                     meal =>
                     {

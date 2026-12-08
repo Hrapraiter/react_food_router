@@ -15,7 +15,7 @@ function Category()
         {
             getFilteredCategory(name).then
                 (
-                    data => setMeals(data)
+                    data => setMeals(data.meals)
                 )
 
         },
