@@ -1,4 +1,12 @@
-﻿
+﻿.preloader
+{
+    width:100%;
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
 .lds-spinner,
 .lds-spinner div,
 .lds-spinner div:after

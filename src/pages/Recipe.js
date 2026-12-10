@@ -19,41 +19,58 @@ function Recipe() {
             {
                 !recipe.idMeal
                 ? <Preloader />
-                : <div className="recipe">
-                        <img src={recipe.strMealThumb} alt="FoodPhoto" />
-                        <h1>{ recipe.strMeal }</h1>
-                        <h3>Category: {recipe.strCategory}</h3>
-                        <h3>Country:     {recipe.strCountry ? recipe.strCountry : "N/A"}</h3>
+                    : <div className="recipe">
+                            
+                            <h1>{ recipe.strMeal }</h1>
+                            <h3>Category: {recipe.strCategory}</h3>
+                            <h3>Country:     {recipe.strCountry ? recipe.strCountry : "N/A"}</h3>
 
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Incredient</th>
-                                    <th>Measure</th>
-                                </tr>
-                            </thead>
-                                
-                            <tbody>
-                                {
-                                    Object.keys(recipe).map
-                                    (
-                                        key =>
-                                        {
-                                            if (key.includes('Ingredient') && recipe[key])
+                        <div className="recipe-header">
+                            <div className="recipe-brief">
+                            
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Incredient</th>
+                                        <th>Measure</th>
+                                    </tr>
+                                </thead>
+                                    
+                                <tbody>
+                                    {
+                                        Object.keys(recipe).map
+                                        (
+                                            key =>
                                             {
-                                                return (
-                                                    <tr>
-                                                        <td>{recipe[key]}</td>
-                                                        <td>{recipe[`strMeasure${key.slice(13)}`]}</td>
-                                                    </tr>
-                                                );
+                                                if (key.includes('Ingredient') && recipe[key])
+                                                {
+                                                    return (
+                                                        <tr>
+                                                            <td>{recipe[key]}</td>
+                                                            <td>{recipe[`strMeasure${key.slice(13)}`]}</td>
+                                                        </tr>
+                                                    );
+                                                }
+                                                return null;
                                             }
-                                            return null;
-                                        }
-                                    )
-                                }
-                            </tbody>
-                        </table>
+                                        )
+                                    }
+                                </tbody>
+                            </table>
+                            </div>
+                            <img className="recipe-image" src={recipe.strMealThumb} alt="FoodPhoto" />
+                            {
+                            //     !recipe.strYoutube ? null : 
+                            //     (
+                            //         <div className="video-container">
+                            //                 <video title={id}
+                            //                     src={recipe.strYoutube}
+                            //                     allowFullScreen
+                            //                 />
+                            //         </div>
+                            //     )
+                            }
+                        </div>
 
                         <p>{recipe.strInstructions}</p>
                   </div>

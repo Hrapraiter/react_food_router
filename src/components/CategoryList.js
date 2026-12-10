@@ -1,7 +1,6 @@
 import './CategoryList.css';
 import CategoryItem from './CategoryItem';
 
-
 function CategoryList(props)
 {
     return (

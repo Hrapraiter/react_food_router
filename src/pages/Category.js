@@ -25,7 +25,7 @@ function Category()
     return (
         <div className="wrap">            
             {
-                meals.length === 0 ? <Preloader />
+                meals.length == 0  ? <Preloader />
                                    : <MealList meals={meals} />
             }
         </div>
