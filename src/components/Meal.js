@@ -7,7 +7,7 @@ function Meal(props)
             <img src={props.strMealThumb} alt={props.strMeal} />
             <h2>{props.strMeal}</h2>
             <div className="card-action">
-                <Link to={ `/meal/${props.idMeal}`} >Open</Link>
+                <Link to={ `/react_food_router/meal/${props.idMeal}`} >Open</Link>
             </div>
         </div>
     );
